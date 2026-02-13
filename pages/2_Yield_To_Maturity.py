@@ -29,11 +29,12 @@ st.markdown("""
         padding: 24px; text-align: center; margin: 8px 0;
     }
     .result-value {
-        font-size: 2rem; font-weight: 700;
+        font-size: clamp(1rem, 2.5vw, 1.5rem); font-weight: 700;
         background: linear-gradient(135deg, #6C63FF, #06B6D4);
         -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .result-label { color: #8B8FA3; font-size: 0.85rem; margin-top: 4px; }
+    .result-label { color: #8B8FA3; font-size: 0.8rem; margin-top: 4px; white-space: nowrap; }
 </style>
 """, unsafe_allow_html=True)
 

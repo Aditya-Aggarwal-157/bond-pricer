@@ -37,11 +37,12 @@ st.markdown("""
         padding: 20px; text-align: center;
     }
     .metric-val {
-        font-size: 1.8rem; font-weight: 700;
+        font-size: clamp(0.9rem, 2vw, 1.4rem); font-weight: 700;
         background: linear-gradient(135deg, #6C63FF, #06B6D4);
         -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .metric-lbl { color: #8B8FA3; font-size: 0.8rem; margin-top: 4px; }
+    .metric-lbl { color: #8B8FA3; font-size: 0.75rem; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>
 """, unsafe_allow_html=True)
 

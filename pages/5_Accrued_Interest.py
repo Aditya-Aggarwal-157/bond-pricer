@@ -30,11 +30,12 @@ st.markdown("""
         padding: 24px; text-align: center; margin: 8px 0;
     }
     .price-val {
-        font-size: 1.8rem; font-weight: 700;
+        font-size: clamp(1rem, 2.5vw, 1.4rem); font-weight: 700;
         background: linear-gradient(135deg, #6C63FF, #06B6D4);
         -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .price-lbl { color: #8B8FA3; font-size: 0.85rem; margin-top: 4px; }
+    .price-lbl { color: #8B8FA3; font-size: 0.8rem; margin-top: 4px; white-space: nowrap; }
 </style>
 """, unsafe_allow_html=True)
 

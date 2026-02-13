@@ -31,11 +31,12 @@ st.markdown("""
         padding: 20px; text-align: center; margin: 8px 0;
     }
     .scenario-val {
-        font-size: 1.6rem; font-weight: 700;
+        font-size: clamp(0.85rem, 2vw, 1.2rem); font-weight: 700;
         background: linear-gradient(135deg, #6C63FF, #06B6D4);
         -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .scenario-lbl { color: #8B8FA3; font-size: 0.8rem; margin-top: 4px; }
+    .scenario-lbl { color: #8B8FA3; font-size: 0.75rem; margin-top: 4px; white-space: nowrap; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -69,7 +70,7 @@ with tab1:
     with col_out:
         # Scenario cards for key shifts
         st.markdown("#### Key Scenarios")
-        scenarios = [-200, -100, -50, 0, 50, 100, 200]
+        scenarios = [-100, -50, 0, 50, 100]
         prices = [price_bond(face, coupon_rate, ytm + s/10000, periods, freq) for s in scenarios]
         pnls = [(p - base_price) for p in prices]
 
@@ -78,9 +79,9 @@ with tab1:
             with cols[i]:
                 color = "#4ADE80" if pnl > 0 else "#F87171" if pnl < 0 else "#8B8FA3"
                 st.markdown(f"""<div class="scenario-card">
-                    <div style="color: #8B8FA3; font-size: 0.75rem;">{s:+d} bps</div>
-                    <div class="scenario-val">${p:,.1f}</div>
-                    <div style="color: {color}; font-weight: 600;">{pnl:+,.2f}</div>
+                    <div style="color: #8B8FA3; font-size: 0.75rem; white-space: nowrap;">{s:+d} bps</div>
+                    <div class="scenario-val">${p:,.0f}</div>
+                    <div style="color: {color}; font-weight: 600; font-size: 0.8rem; white-space: nowrap;">{pnl:+,.1f}</div>
                 </div>""", unsafe_allow_html=True)
 
         # Full curve
